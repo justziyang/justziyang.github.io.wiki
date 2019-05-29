@@ -88,4 +88,38 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 
 [安卓手机所用工具：点此下载](https://github.com/shadowsocks/shadowsocks-android)
 
-[IOS系统工具](https://ios.freeid.xyz) 也可复制 后边的网址(https://ios.freeid.xyz) 在ios系统的Safari浏览器打开 安装
+[IOS系统工具：点此下载](https://ios.freeid.xyz) 也可复制 后边的网址(https://ios.freeid.xyz) 在ios系统的Safari浏览器打开 安装
+
+## 开启BBR加速
+BBR是Google开源的一套内核加速算法，可以让你搭建的shadowsocks/shadowsocksR速度上一个台阶，本一键搭建ss/ssr脚本支持一键升级最新版本的内核并开启BBR加速。
+
+BBR支持4.9以上的，如果低于这个版本则会自动下载最新内容版本的内核后开启BBR加速并重启，如果高于4.9以上则自动开启BBR加速，执行如下脚本命令即可自动开启BBR加速：
+
+`ss-fly/ss-fly.sh -bbr`
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/ss-fly-bbr-success-new.png)
+
+装完后需要重启系统，输入y即可立即重启，或者之后输入reboot命令重启。
+
+判断BBR加速有没有开启成功。输入以下命令：
+
+`sysctl net.ipv4.tcp_available_congestion_control`
+
+如果返回值为：
+
+`net.ipv4.tcp_available_congestion_control = bbr cubic reno`
+
+后面有bbr，则说明已经开启成功了。
+
+
+
+
+
+
+
+
+
+
+
+
+
