@@ -23,3 +23,69 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 其他都直接默认即可~ 最后点击右下角的Deploy Now开始新建~
 注:服务器创建以后则开始计费.按分钟收费,直到服务器被从你的列表中destroy掉.
 ### 获取VPS登录信息
+选择Deploy后，过个几分钟，就可以看到自己的服务器信息了，具体位置在Servers->Instances，点击选择你新建的实例：
+点进去查看服务器信息，可以看到系统和IP之类的，点击小眼睛图标，就可以看到服务器密码了。
+![](https://github.com/justziyang/justziyang.github.io/blob/master/vultr%E6%9C%BA%E5%9E%8B%E9%85%8D%E7%BD%AE.png)
+其中，红框选中的部分从上到下依次是IP，用户名和密码~
+### 使用xshell连接服务器
+#### Windows连接VPS
+1.下载Xsehll
+直接在百度软件中心下载，下载后正常安装即可~ xshell大家可以在自己电脑用的安全软件比如360安全卫士的软件管家里自行下载，也可以直接百度xshell下载，下载正版的即可。下载之后安装的时候注意两点即可：安装类型选择“免费为家庭/学校”，语言选择Chinese simplified即简体中文即可。
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/xshell%E8%BF%9E%E6%8E%A5%E6%9C%8D%E5%8A%A1%E5%99%A8.png)
+
+接下来这里服务器名称这里随便写，只是个标记，重点是填写服务器IP。然后端口号用默认的22端口就可以（只有搬瓦工不是默认端口，搬瓦工的登录端口在搬瓦工发你的邮件里）。然后点击确定，用户名:root 密码:(就是刚才在网页服务器的管理后台点击小眼睛看到的的密码)就可以登录了。
+
+如果显示如下图所示就表示连接成功了（如果是Vultr，那么连接成功标志应该是root@vultr）：
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/xshell%E8%BF%9E%E6%8E%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%88%90%E5%8A%9F.png)
+
+#### Mac OS连接VPS
+直接打开Terminal终端，输入：ssh root@43.45.43.21，(前边显示的IP 43.45.43.21 替换 为 你服务器的IP)之后输入你的密码就可以登录了（输入密码的时候屏幕上不会有显示）
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/Mac%E8%BF%9E%E6%8E%A5vultr%E6%9C%8D%E5%8A%A1%E5%99%A8.png)
+
+### 一键搭建shadowsocksR
+登录VPS之后，复制以下代码，在xshell里右键选择粘贴，然后回车：
+
+`wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubi/doubi/master/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh`
+
+接下来开始安装，首先选择1，然后回车
+要显示的IP和域名，这里什么都不用输入，直接回车
+用户名，这里随便起个名字，然后回车
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/%E5%BC%80%E5%A7%8B%E5%AE%89%E8%A3%85SSR.png)
+
+接下来设置端口，不要用默认的，自己写个数字,我现在用的 8080 ，建议在3000-30000之间，输入数字之后回车
+接下设置密码，设置好之后回车
+然后设置加密方式，可以输入7或者10或者13，我现在用的10, 只输入一个即可，然后回车
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/%E8%AE%BE%E7%BD%AE%E5%8A%A0%E5%AF%86%E6%96%B9%E5%BC%8F.png)
+
+然后设置用户协议插件之类的，这几个意义都不大，都直接回车即可(部分地区可能会因为网络供应商的原因导致服务器不可用,这个时候可以选择 origin,plain组合)
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/%E4%B8%80%E4%BA%9B%E6%8F%92%E4%BB%B6%E8%AE%BE%E7%BD%AE.png)
+
+一直回车到这里，设置的用户可使用的总流量上限，这个比较有用，防止流量超标，直接输入数字即可，单位GB不用输入，这里根据实际需求设置,自己用的话可以不设置 直接回车
+禁止的端口这里一般也不用设置，如果是用来玩游戏，不像让用户用来浏览网站，可以输入80，443 这里就什么都不输入直接回车
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/%E8%AE%BE%E7%BD%AE%E6%80%BB%E6%B5%81%E9%87%8F.png)
+
+然后让确认是否开始安装，输入y 回车，就开始自动安装了
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/%E7%A1%AE%E8%AE%A4%E5%BC%80%E5%A7%8B%E5%AE%89%E8%A3%85.png)
+
+一般5分钟左右，最多10分钟，出现如图页面，就安装成了。复制上面所有的信息，用txt或者word文档保存好。
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F.png)
+
+### 连接SSR
+接下来使用工具链接SSR就可以了。
+
+[Shadowsocks官网地址(支持各平台)](https://shadowsocks.org/en/index.html)
+
+[windows系统所用工具：点此下载](https://github.com/shadowsocks/shadowsocks-windows)
+
+[安卓手机所用工具：点此下载](https://github.com/shadowsocks/shadowsocks-android)
+
+[IOS系统工具](https://ios.freeid.xyz) 也可复制 后边的网址(https://ios.freeid.xyz) 在ios系统的Safari浏览器打开 安装
