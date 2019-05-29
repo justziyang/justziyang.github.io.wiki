@@ -1,4 +1,4 @@
-Welcome to the justziyang.github.io wiki!
+
 # 前言
 本教程适用于所有基于linux系统的服务器，但是如果是新手用户，建议使用vultr。
 最大原因：vultr是目前唯一一家可以随意换IP的商家。如果IP被封，直接删除服务器再开服务器就是新IP了。vultr按分钟计费，有IPv4的套餐最低3.5美元一个月，不过并不是这么贵，因为vultr充值就赠送50美元，后台分享推特再赠送3美元。
