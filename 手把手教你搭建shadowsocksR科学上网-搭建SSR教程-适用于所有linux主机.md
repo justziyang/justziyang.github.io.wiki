@@ -283,7 +283,7 @@ sudo sysctl net.ipv4.tcp_available_congestion_control
 输出应为 
 net.ipv4.tcp_available_congestion_control = bbr cubic reno
 
-sudo sysctl -n net.ipv4.tcp_congestion_control`
+sudo sysctl -n net.ipv4.tcp_congestion_control
 输出应为 bbr
 
 lsmod | grep bbr
