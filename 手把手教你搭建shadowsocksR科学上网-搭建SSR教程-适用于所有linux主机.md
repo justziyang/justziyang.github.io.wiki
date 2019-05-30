@@ -74,15 +74,16 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 
 #### Mac OS连接VPS
 
-直接打开Terminal终端，输入：ssh root@43.45.43.21，(前边显示的IP 43.45.43.21 替换 为 你服务器的IP)之后输入你的密码就可以登录了（输入密码的时候屏幕上不会有显示）
+直接打开Terminal终端，输入：`ssh root@43.45.43.21` ，(前边显示的IP 43.45.43.21 替换 为 你服务器的IP)之后输入你的密码就可以登录了（输入密码的时候屏幕上不会有显示）
 
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/Mac%E8%BF%9E%E6%8E%A5vultr%E6%9C%8D%E5%8A%A1%E5%99%A8.png)
 
 ### 一键搭建shadowsocksR
 
 登录VPS之后，复制以下代码，在xshell里右键选择粘贴，然后回车：
-
-`wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubi/doubi/master/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh`
+```objc
+wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubi/doubi/master/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh
+````
 
 接下来开始安装，首先选择1，然后回车
 
@@ -143,17 +144,12 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 
 【谷歌BBR加速教程】
 
-`yum -y install wget
-wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh
-chmod +x bbr.sh
-./bbr.sh`
-
-或者
-
+```objc
 yum -y install wget
 wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh
 chmod +x bbr.sh
 ./bbr.sh
+```
 
 把上面整个代码复制后粘贴进去，不动的时候按回车，然后耐心等待，最后重启vps服务器即可。
 
@@ -196,97 +192,111 @@ BBR解决了两个问题：
 
 开启 BBR 要求 4.10 以上版本 Linux 内核，可使用如下命令查看当前内核版本：
 
-`uname -r`
+```objc
+uname -r
+```
 
 可以得到类似如下的结果：
 
-`3.10.0-514.10.2.el7.x86_64`
+```objc
+3.10.0-514.10.2.el7.x86_64
+```
 
 如果当前内核版本低于 4.10，可使用 ELRepo 源更新：
 
-`sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org`
-
-`sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-2.el7.elrepo.noarch.rpm`
-
-`sudo yum --enablerepo=elrepo-kernel install kernel-ml -y`
+```objc
+sudo rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+sudo rpm -Uvh http://www.elrepo.org/elrepo-release-7.0-2.el7.elrepo.noarch.rpm
+sudo yum --enablerepo=elrepo-kernel install kernel-ml -y
+```
 
 安装完成后，查看已安装的内核：
 
-`rpm -qa | grep kernel`
+```objc
+rpm -qa | grep kernel
+```
 
 得到结果如下：
 
-`kernel-3.10.0-123.el7.x86_64`
+```objc
+kernel-3.10.0-123.el7.x86_64
+kernel-headers-3.10.0-514.16.1.el7.x86_64
+kernel-ml-4.11.0-1.el7.elrepo.x86_64
+kernel-tools-3.10.0-514.16.1.el7.x86_64
+kernel-3.10.0-514.16.1.el7.x86_64
+kernel-tools-libs-3.10.0-514.16.1.el7.x86_64
+```
 
-`kernel-headers-3.10.0-514.16.1.el7.x86_64`
-
-`kernel-ml-4.11.0-1.el7.elrepo.x86_64`
-
-`kernel-tools-3.10.0-514.16.1.el7.x86_64`
-
-`kernel-3.10.0-514.16.1.el7.x86_64`
-
-`kernel-tools-libs-3.10.0-514.16.1.el7.x86_64`
-
-在输出中看到 kernel-ml-4.11.0-1.el7.elrepo.x86_64 类似的内容，表示安装成功。
+在输出中看到 `kernel-ml-4.11.0-1.el7.elrepo.x86_64` 类似的内容，表示安装成功。
 
 ### 修改grub2引导
 
 执行：
 
-`sudo egrep ^menuentry /etc/grub2.cfg | cut -f 2 -d \'`
+```objc
+sudo egrep ^menuentry /etc/grub2.cfg | cut -f 2 -d \'
+```
 
 会得到如下结果：
 
-`CentOS Linux 7 Rescue a0cbf86a6ef1416a8812657bb4f2b860 (4.11.0-1.el7.elrepo.x86_64)`
-
-`CentOS Linux (4.11.0-1.el7.elrepo.x86_64) 7 (Core)`
-
-`CentOS Linux (3.10.0-514.16.1.el7.x86_64) 7 (Core)`
-
-`CentOS Linux (3.10.0-123.el7.x86_64) 7 (Core)`
-
-`CentOS Linux (0-rescue-2d3f9371c20d3e90a544ccc814d485e3) 7 (Core)`
+```objc
+CentOS Linux 7 Rescue a0cbf86a6ef1416a8812657bb4f2b860 (4.11.0-1.el7.elrepo.x86_64)
+CentOS Linux (4.11.0-1.el7.elrepo.x86_64) 7 (Core)
+CentOS Linux (3.10.0-514.16.1.el7.x86_64) 7 (Core)
+CentOS Linux (3.10.0-123.el7.x86_64) 7 (Core)
+CentOS Linux (0-rescue-2d3f9371c20d3e90a544ccc814d485e3) 7 (Core)
+```
 
 由于序号从0开始，设置默认启动项为1并重启系统：
 
-`sudo grub2-set-default 1
-reboot`
+```objc
+sudo grub2-set-default 1
+reboot
+```
 
 重启完成后，重新登录并重新运行uname命令来确认你是否使用了正确的内核：
 
-`uname -r`
+```objc
+uname -r
+```
 
 得到如下结果则升级成功：
 
-`4.11.0-1.el7.elrepo.x86_64`
+```objc
+4.11.0-1.el7.elrepo.x86_64
+```
 
 ### 开启BBR
 
 执行：
 
-`echo 'net.core.default_qdisc=fq' | sudo tee -a /etc/sysctl.conf`
-
-`echo 'net.ipv4.tcp_congestion_control=bbr' | sudo tee -a /etc/sysctl.conf`
-
-`sudo sysctl -p`
+```objc
+echo 'net.core.default_qdisc=fq' | sudo tee -a /etc/sysctl.conf
+echo 'net.ipv4.tcp_congestion_control=bbr' | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p
+```
 
 完成后，分别执行如下命令来检查 BBR 是否开启成功：
 
-`sudo sysctl net.ipv4.tcp_available_congestion_control`
-输出应为 net.ipv4.tcp_available_congestion_control = bbr cubic reno
+```objc
+sudo sysctl net.ipv4.tcp_available_congestion_control
+输出应为 
+net.ipv4.tcp_available_congestion_control = bbr cubic reno
 
-`sudo sysctl -n net.ipv4.tcp_congestion_control`
+sudo sysctl -n net.ipv4.tcp_congestion_control`
 输出应为 bbr
 
-`lsmod | grep bbr`
-输出应类似 tcp_bbr  16384  28`
+lsmod | grep bbr
+输出应类似 tcp_bbr  16384  28
+```
 
 ### 速度测试
 
 需先在 firewalld 中开启 http 服务
 
-`sudo dd if=/dev/zero of=500mb.zip bs=1024k count=500`
+```objc
+sudo dd if=/dev/zero of=500mb.zip bs=1024k count=500
+```
 
 ## Ubuntu开启BBR加速
 
@@ -294,7 +304,9 @@ BBR是Google开源的一套内核加速算法，可以让你搭建的shadowsocks
 
 BBR支持4.9以上的，如果低于这个版本则会自动下载最新内容版本的内核后开启BBR加速并重启，如果高于4.9以上则自动开启BBR加速，执行如下脚本命令即可自动开启BBR加速：
 
-`ss-fly/ss-fly.sh -bbr`
+```objc
+ss-fly/ss-fly.sh -bbr
+```
 
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/ss-fly-bbr-success-new.png)
 
@@ -302,11 +314,15 @@ BBR支持4.9以上的，如果低于这个版本则会自动下载最新内容�
 
 判断BBR加速有没有开启成功。输入以下命令：
 
-`sysctl net.ipv4.tcp_available_congestion_control`
+```objc
+sysctl net.ipv4.tcp_available_congestion_control
+```
 
 如果返回值为：
 
-`net.ipv4.tcp_available_congestion_control = bbr cubic reno`
+```objc
+net.ipv4.tcp_available_congestion_control = bbr cubic reno
+```
 
 后面有bbr，则说明已经开启成功了。
 
