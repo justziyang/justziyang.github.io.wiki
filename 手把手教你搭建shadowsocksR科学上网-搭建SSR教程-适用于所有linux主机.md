@@ -36,11 +36,13 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BB%B7%E6%A0%BC.jpg)
 
-接下来选择操作系统，使用默认的cnetos7 64位的即可。下面是选择套餐，虽然有月付2.5美元的套餐，不过只有IPv6，我们就选择月付5美元的套餐就可以了。
+接下来选择操作系统，使用默认的cnetos6 64位的即可。下面是选择套餐，虽然有月付2.5美元的套餐，不过只有IPv6，我们就选择月付5美元的套餐就可以了。
+
+注:选择vps操作系统时，不要选centos7系统！点击图中的CentOS几个字，会弹出centos6，然后选中centos6！entos7默认的防火墙可能会干扰ssr的正常连接！
 
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE%E5%9B%BE.jpg)
 
-之后在Additional Features中勾选Enable IPv6
+之后在Additional Features中勾选Enable IPv6 注:如果你的电脑系统可以用ipv6，那么可以勾选此项。大多数用户没有这个需求，但有一些用户可能会用到，所以补充了这部分内容。
 其他都直接默认即可~ 最后点击右下角的Deploy Now开始新建~
 注:服务器创建以后则开始计费.按分钟收费,直到服务器被从你的列表中destroy掉.
 
@@ -84,12 +86,16 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 
 接下来开始安装，首先选择1，然后回车
 
+注:如果输入1后不能进入下一步，那么请退出xshell，重新连接vps服务器，然后输入快捷管理命令bash ssr.sh 再尝试。
+
 要显示的IP和域名，这里什么都不用输入，直接回车
 用户名，这里随便起个名字，然后回车
 
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/%E5%BC%80%E5%A7%8B%E5%AE%89%E8%A3%85SSR.png)
 
 接下来设置端口，不要用默认的，自己写个数字,我现在用的 8080 ，建议在3000-30000之间，输入数字之后回车
+
+注：关于端口的设置，总的网络总端口有6万多个，理论上可以任意设置。但是有的地区需要设置特殊的端口才有效，一些特殊的端口比如80、143、443、1433、3306、3389、8080。
 
 接下设置密码，设置好之后回车
 
@@ -98,6 +104,8 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/%E8%AE%BE%E7%BD%AE%E5%8A%A0%E5%AF%86%E6%96%B9%E5%BC%8F.png)
 
 然后设置用户协议插件之类的，这几个意义都不大，都直接回车即可(部分地区可能会因为网络供应商的原因导致服务器不可用,这个时候可以选择 origin,plain组合)
+
+注意：如果协议是origin，那么混淆也必须是plain；如果协议不是origin，那么混淆可以是任意的。有的地区需要把混淆设置成plain才好用。因为混淆不总是有效果，要看各地区的策略，有时候不混淆（plain）让其看起来像随机数据更好。（特别注意：tls 1.2_ticket_auth容易受到干扰！请选择除tls开头以外的其它混淆！！！）
 
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/%E4%B8%80%E4%BA%9B%E6%8F%92%E4%BB%B6%E8%AE%BE%E7%BD%AE.png)
 
@@ -126,6 +134,44 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 [安卓手机所用工具：点此下载](https://github.com/shadowsocks/shadowsocks-android)
 
 [IOS系统工具：点此下载](https://ios.freeid.xyz) 也可复制 后边的网址(https://ios.freeid.xyz) 在ios系统的Safari浏览器打开 安装
+
+## CentOS6 开启BBR加速 一键加速VPS服务器
+
+此加速教程为谷歌BBR加速,Vultr的服务器框架可以装BBR加速，加速后对速度的提升很明显，所以推荐部署加速脚本。该加速方法是开机自动启动，部署一次就可以了。
+
+按照第二步的步骤，连接服务器ip，登录成功后，在命令栏里粘贴以下代码：
+
+【谷歌BBR加速教程】
+
+`yum -y install wget
+wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh
+chmod +x bbr.sh
+./bbr.sh`
+
+把上面整个代码复制后粘贴进去，不动的时候按回车，然后耐心等待，最后重启vps服务器即可。
+
+演示开始，如图：
+复制并粘贴代码后，按回车键确认
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/bbr_1.png)
+
+如下图提示，按任意键继续部署
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/bbr_2.png)
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/bbr_3.png)
+
+部署到上图这个位置的时候，等待3～6分钟
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/bbr_4.png)
+
+最后输入y重启服务器，如果输入y提示command not found ，接着输入reboot来重启服务器，确保加速生效，bbr加速脚本是开机自动启动，装一次就可以了。
+
+服务器重启成功并重新连接服务器后，输入命令lsmod | grep bbr 如果出现tcp_bbr字样表示bbr已安装并启动成功。如图：
+
+![](https://github.com/justziyang/justziyang.github.io/blob/master/bbr_5.png)
+
+
 
 ## CentOS7 开启BBR加速
 
@@ -258,7 +304,44 @@ BBR支持4.9以上的，如果低于这个版本则会自动下载最新内容�
 后面有bbr，则说明已经开启成功了。
 
 
+# 常见问题参考解决方法：
 
+## 1、用了一段时间发现ssr账号用不了了
+
+首先ping一下自己的ip，看看能不能ping的通，ping不通那么就是ip被墙了，ip被墙时，xshell也会连接不上服务器，遇到这种情况重新部署一个新的服务器，新的服务器就是新的ip。关于怎么ping ip的方法，可以自行网上搜索，或者用xshell软件连接服务器来判断，连不上即是被墙了。vultr开通和删除服务器非常方便，新服务器即新ip，大多数vps服务商都没有这样的服务，一般的vps服务商可能会提供免费更换1次ip的服务。
+
+## 2、刚搭建好的ssr账号，ip能ping通，但是还是用不了
+
+首选排除杀毒软件的干扰，尤其是国产杀毒软件，比如360安全卫生、360杀毒软件、腾讯管家、金山卫生等。这些东西很容易干扰翻墙上网，如果你的电脑安装了这样的东西，建议至少翻墙时别用，最好卸载。其次，检查下SSR信息是否填写正确。浏览器的代理方式是否是ssr代理，即（HTTP）127.0.0.1 和1080。如果以上条件都排除，还是用不了，那么可以更换端口、加密方式、协议、混淆，或者更换服务器位置。另外，如果你的vps服务器配置的是SSR账号，即有协议和混淆且没有兼容原版(SS版），那么你必须使用SSSR客户端来使用账号，因为SS客户端没有填写协议和混淆的选项。
+
+## 3、有的地区需要把混淆参数设置成plain才好用。
+
+因为混淆不总是有效果，要看各地区的策略，有时候不混淆（plain）让其看起来像随机数据更好。
+
+## 4、电脑能用但手机用不了
+
+如果你的手机用的是SS客户端，SS客户端没有填协议和混淆的地方，如果你部署的协议和混淆的时候没有选择兼容原版（SS版），因此手机是用不了的。这个时候你把协议弄成兼容原版、混淆也设置成兼容原版即可。或者直接将协议设置成origin且混淆设置成plain。
+
+## 5、vps的服务器操作系统不要用的太高，太高可能会因为系统的防火墙问题导致搭建的SSR账号连不上，如果你用的centos系统，建议用centos6，不要用centos7。如果你前面不小心装了centos7系统，那么只能重装系统或者重新部署新的vps服务器。
+
+## 6、vultr服务商提供的vps服务器是单向流量计算，有的vps服务商是双向流量计算，单向流量计算对于用户来说更实惠。因为我们是在vps服务器上部署SSR服务端后，再用SSR客户端翻墙，所以SSR服务端就相当于中转，比如我们看一个视频，必然会产生流量，假如消耗流量80M，那么VPS服务器会产生上传80M和下载80M流量，vultr服务商只计算单向的80M流量。如果是双向计算流量，那么会计算为160M流量。
+
+## 7、如果你想把搭建的账号给多人使用，不用额外设置端口，因为一个账号就可以多人使用。一般5美元的服务器可以同时支持40人在线使用。
+
+如果想实现支持每个用户(端口)不同的加密方式/协议/混淆等，并且管理流量使用，可以参考多用户配置脚本：wget -N --no-check-certificate https://softs.fun/Bash/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh 备用脚本：wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubi/doubi/master/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh 安装后管理命令为：bash ssrmu.sh
+
+注意：这个多用户配置脚本和教程内容的脚本无法共存！要想用这个脚本，把之前的脚本卸载，输入管理命令bash ssr.sh ，选择3，卸载ShadowsocksR即可卸载原脚本。
+
+## 8、vultr服务器每月有流量限制，超过限制后服务器不会被停止运行，但是超出的流量会被额外收费。北美和西欧地区的服务器超出流量后，多出的部分收费为0.01美元/G。新加坡和日本东京（日本）为0.025美元/G，悉尼（澳大利亚）为0.05美元/G。把vultr服务器删掉，开通新的服务器，流量会从0开始重新计算。
+
+## 9、vultr怎样才能申请退款呢？
+
+vultr和其他的国外商家一样，都是使用工单的形式与客服联系，如果需要退款，直接在后台点击support，选择open ticket新开一个工单，选择billing question财务问题，简单的在文本框输入你的退款理由。比如：Please refund all the balance in my account。工单提交以后一般很快就可以给你确认退款，若干个工作日后就会退回你的支付方式。（全额退款结束后，账号可能会被删除）
+如果英语水平不好，但是想和客服进行交流，可以用百度在线翻译，自动中文转英文和英文转中文。
+
+## 10、路由器也可以配置ss/ssr账号，详见openwrt-ssr项目地址：https://github.com/ywb94/openwrt-ssr
+
+## 11、如果电脑想用搭建的ss/ssr账号玩游戏，即实现类似VPN全局代理，可以用SSTAP，教程：https://www.jianshu.com/p/519e68b74646
 
 #
 # 　　　┏┓　　　┏┓
