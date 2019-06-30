@@ -8,7 +8,8 @@ Vultr是美国的一个VPS服务商，全球有15个数据中心，可以一键�
 
 vultr按分钟计费，有IPv4的套餐最低5美元一个月，不过并不是这么贵，因为vultr充值就赠送50美元，后台分享推特再赠送3美元。
 
-vultr赠送50美元活动地址：https://www.vultr.com/?ref=7809315-4F 点开这个链接 注册 充25送50 美元
+vultr赠送50美元活动地址：https://www.vultr.com/?ref=8183444-4F 点开这个链接 注册 充25送50 美元
+vultr赠送10美元活动地址：https://www.vultr.com/?ref=8183441 点开这个链接 注册 充10送10 美元
 
 支持支付宝和微信支付，非常适合国人用户。注:注册后需1个月内充值25美元,否则无法参与充值25送50的活动.
 
@@ -19,7 +20,7 @@ vultr赠送50美元活动地址：https://www.vultr.com/?ref=7809315-4F 点开�
 Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月，那么每小时收费为5/30/24=0.0069美元 会自动从账号中扣费，只要保证账号有钱即可~而费用计算是从你开通时开始计算的，不管你有没有使用都会扣费，即使你处于关机状态，唯一停止计费的方法是Destroy掉这个服务器！
 ### vultr注册及开通VPS
 
-首先点击https://www.vultr.com/?ref=7809315-4F 进入活动页面 
+首先点击https://www.vultr.com/?ref=8183444-4F 进入活动页面 
 
 ![](https://github.com/justziyang/justziyang.github.io/blob/master/vultr%E8%B4%A6%E5%8F%B7%E6%B3%A8%E5%86%8C.jpg)
 
