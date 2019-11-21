@@ -83,7 +83,7 @@ Vultr实际上是折算成小时来计费的，比如服务器是5美元1个月�
 
 登录VPS之后，复制以下代码，在xshell里右键选择粘贴，然后回车：
 ```objc
-wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubi/doubi/master/ssrmu.sh && chmod +x ssrmu.sh && bash ssrmu.sh
+wget -N --no-check-certificate https://raw.githubusercontent.com/ToyoDAdoubi/doubi/master/ssr.sh && chmod +x ssr.sh && bash ssr.sh
 ````
 
 接下来开始安装，首先选择1，然后回车
