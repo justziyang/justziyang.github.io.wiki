@@ -331,10 +331,13 @@ net.ipv4.tcp_available_congestion_control = bbr cubic reno
 ```objc
 https://github.com/ToyoDAdoubi/doubi#ssr.sh
 ```
-#Debian 9/10快速开启Google BBR的方法，实现高效单边加速
+
+# Debian 9/10快速开启Google BBR的方法，实现高效单边加速
+
     BBR 是谷歌公司的某个员工研发出来的服务器单边加速算法，Linux内核从4.9版开始集成BBR算法。相比锐速BBR的加速效果更为温和，并且占用内存小对服务器压力也很小，当时理想情况下是可以跑满整个服务器物理带宽，比锐速更加稳定，能够有效的降低服务器的网络丢包率，减少网络拥堵。
     由于Debian 9默认的内核版本就是4.9.x，我们不需要像别的系统需要更换内核，直接就能开启BBR算法。
-##0、查看系统版本
+
+## 0、查看系统版本
 ```objc
 root@vps:~# lsb_release -a
 
@@ -343,29 +346,29 @@ Description: Debian GNU/Linux 9.4 (stretch)
 Release: 9.4
 Codename: stretch
 ```
-##1、修改系统变量
+## 1、修改系统变量
 ```objc
 echo "net.core.default_qdisc=fq" >> /etc/sysctl.conf
 echo "net.ipv4.tcp_congestion_control=bbr" >> /etc/sysctl.conf
 ```
-##2、保存生效
+## 2、保存生效
 ```objc
 sysctl -p
 ```
-##3、查看内核是否已开启BBR
+## 3、查看内核是否已开启BBR
 ```objc
 sysctl net.ipv4.tcp_available_congestion_control
 ```
-###显示以下即已开启：
+### 显示以下即已开启：
 ```objc
 # sysctl net.ipv4.tcp_available_congestion_control
 net.ipv4.tcp_available_congestion_control = bbr cubic reno
 ```
-##4、查看BBR是否启动
+## 4、查看BBR是否启动
 ```objc
 lsmod | grep bbr
 ```
-###显示以下即启动成功：
+### 显示以下即启动成功：
 ```objc
 # lsmod | grep bbr
 tcp_bbr                20480  14
